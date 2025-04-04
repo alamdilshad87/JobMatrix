@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+    <div class="container">
+        <h1 class="display lines">
+            <span><span>Every resume, read.</span></span>
+            <span><span><em>The best five,</em></span></span>
+            <span><span><em>ranked.</em></span></span>
+        </h1>
+
+        <div class="hero-foot fade">
+            <p class="lead">JobMatrix compares a job description against any number of resumes and ranks them by how well they fit, with the matching and missing keywords for each.</p>
+            <ul class="meta meta-list">
+                <li><span>Method</span><span>TF-IDF, cosine similarity</span></li>
+                <li><span>Formats</span><span>PDF, DOCX, TXT</span></li>
+                <li><span>Storage</span><span>None</span></li>
+            </ul>
+            <div class="act">
+                <a href="{{ url_for('match_resumes') }}" class="btn">Rank resumes <span class="arrow">→</span></a>
+                <a href="{{ url_for('learn') }}" class="btn btn-ghost">How it works <span class="arrow">→</span></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="sec-head reveal">
+            <span class="mono label muted">Example</span>
+            <h2 class="h2">Eight resumes in.<br>One shortlist out.</h2>
+            <p>A sample run for a software engineering role. Scores compare wording, so read them against each other.</p>
+        </div>
+
+        <div class="specimen reveal">
+            <div class="spec-head mono muted">
+                <span>No.</span><span>File</span><span class="b">Fit</span><span class="s">Score</span>
+            </div>
+            {% for name, score in [('priya_sharma.pdf', 46.2), ('arjun_mehta.docx', 38.7), ('neha_kapoor.txt', 31.4), ('rahul_verma.pdf', 22.9), ('sana_iqbal.pdf', 17.5)] %}
+            <div class="spec-row{% if loop.first %} top{% endif %}">
+                <span class="n">0{{ loop.index }}</span>
+                <span class="f">{{ name }}</span>
+                <div class="bar"><span data-w="{{ score * 2 }}"></span></div>
+                <span class="s">{{ score }}%</span>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="sec-head reveal">
+            <span class="mono label muted">What it does</span>
+            <h2 class="h2">Screening that<br>explains itself.</h2>
+        </div>
+        <div class="reveal">
+            <div class="row"><span class="idx mono muted">01</span><h3 class="ttl h3">Ranks on content</h3><p class="txt">TF-IDF weighs the words that matter for this particular role. Cosine similarity measures how closely each resume lines up.</p></div>
+            <div class="row"><span class="idx mono muted">02</span><h3 class="ttl h3">Shows its reasoning</h3><p class="txt">Every result lists the job's key terms the candidate covers, and the ones they don't.</p></div>
+            <div class="row"><span class="idx mono muted">03</span><h3 class="ttl h3">Works with real files</h3><p class="txt">Upload PDF, DOCX or TXT in bulk. Text is extracted automatically and files are deleted straight after.</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="process">
+    <div class="container">
+        <div class="sec-head reveal">
+            <span class="mono label muted">Process</span>
+            <h2 class="h2">Four steps.<br>About a second.</h2>
+        </div>
+        <div class="steps reveal">
+            <div class="step"><span class="mono">01</span><h3 class="h3">Add the role</h3><p>Paste the job description or upload the file.</p></div>
+            <div class="step"><span class="mono">02</span><h3 class="h3">Add resumes</h3><p>As many as you like, in PDF, DOCX or TXT.</p></div>
+            <div class="step"><span class="mono">03</span><h3 class="h3">Score</h3><p>Stop words removed, vectors built, similarity measured.</p></div>
+            <div class="step"><span class="mono">04</span><h3 class="h3">Review</h3><p>The top five, with scores and keyword breakdowns.</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="sec-head reveal">
+            <span class="mono label muted">Team</span>
+            <h2 class="h2">Made by three.</h2>
+            <p><a href="{{ url_for('about') }}" class="u on">About the team</a> <span class="arrow">→</span></p>
+        </div>
+        <div class="people">
+            {% for m in team %}
+            <article class="person reveal">
+                <div class="photo"><img src="{{ url_for('static', filename='images/' ~ m.photo) }}" alt="{{ m.name }}" loading="lazy"></div>
+                <div class="person-meta">
+                    <span class="who">{{ m.name }}<br><span class="muted small">{{ m.role }}</span></span>
+                    <span class="links"><a href="{{ m.github }}" target="_blank" rel="noopener">GitHub</a><a href="{{ m.linkedin }}" target="_blank" rel="noopener">LinkedIn</a></span>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="closing">
+    <div class="container reveal">
+        <h2 class="display">Find the fit.</h2>
+        <a href="{{ url_for('match_resumes') }}" class="btn">Rank resumes <span class="arrow">→</span></a>
+    </div>
+</section>
+{% endblock %}
