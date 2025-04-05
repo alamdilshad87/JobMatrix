@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Rank resumes — JobMatrix{% endblock %}
+
+{% block content %}
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<section class="page-head">
+    <div class="container">
+        <span class="mono">Rank resumes</span>
+        <h1 class="display lines"><span><span>Who fits</span></span><span><span><em>the role?</em></span></span></h1>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+            <div class="alert" role="alert"><div>{% for message in messages %}<div>{{ message }}</div>{% endfor %}</div></div>
+            {% endif %}
+        {% endwith %}
+
+        <form id="match-form" action="{{ url_for('match_resumes') }}" method="POST" enctype="multipart/form-data" novalidate>
+            <div class="match">
+                <div class="match-col">
+                    <div class="field-head">
+                        <h2 class="h3"><span class="mono">A</span>Job description</h2>
+                        <div class="tabs" role="tablist" aria-label="Job description input">
+                            <button type="button" role="tab" id="tab-paste" aria-selected="true" aria-controls="jd-paste">Paste</button>
+                            <button type="button" role="tab" id="tab-upload" aria-selected="false" aria-controls="jd-upload">Upload</button>
+                        </div>
+                    </div>
+                    <div id="jd-paste" role="tabpanel" aria-labelledby="tab-paste">
+                        <label for="jd-text" class="sr-only">Job description text</label>
+                        <textarea class="input" id="jd-text" name="jd-text" placeholder="Paste the job description here.">{{ jd_text|default('') }}</textarea>
+                        <div class="count mono muted"><span>Words</span><span id="jd-count">0</span></div>
+                    </div>
+                    <div id="jd-upload" role="tabpanel" aria-labelledby="tab-upload" hidden>
+                        <label class="dropzone" id="jd-drop">
+                            <input type="file" id="jd-file" name="jd-file" accept=".pdf,.docx,.txt">
+                            <strong>Drop a file,<br><span>or click to browse.</span></strong>
+                            <span class="mono">PDF · DOCX · TXT</span>
+                        </label>
+                        <ul class="file-list" id="jd-list"></ul>
+                    </div>
+                </div>
+
+                <div class="match-col">
+                    <div class="field-head">
+                        <h2 class="h3"><span class="mono">B</span>Resumes</h2>
+                        <span class="small muted" id="resume-count">None yet</span>
+                    </div>
+                    <label class="dropzone" id="resume-drop">
+                        <input type="file" id="resumes-file" name="resumes-file" accept=".pdf,.docx,.txt" multiple>
+                        <strong>Drop resumes,<br><span>or click to browse.</span></strong>
+                        <span class="mono">PDF · DOCX · TXT — up to 16 MB in total</span>
+                    </label>
+                    <ul class="file-list" id="resume-list"></ul>
+                </div>
+            </div>
+
+            <div class="submit-row">
+                <span class="small muted">Files are deleted as soon as they're scored.</span>
+                <button type="submit" class="btn" id="submit-btn"><span id="submit-label">Rank resumes</span> <span class="arrow">→</span></button>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/match.js') }}"></script>
+{% endblock %}
