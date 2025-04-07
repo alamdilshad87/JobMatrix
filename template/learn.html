@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block title %}Method — JobMatrix{% endblock %}
+
+{% block content %}
+<section class="page-head">
+    <div class="container">
+        <span class="mono">Method</span>
+        <h1 class="display lines"><span><span>How a resume</span></span><span><span><em>becomes a score.</em></span></span></h1>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <div class="article rule" style="padding-top:28px">
+            <span class="side-label mono muted">01 — Why</span>
+            <div class="body reveal">
+                <p>A single job post can draw hundreds of applications. Reading them by hand is slow, and the two-hundredth resume rarely gets the attention the fifth one did.</p>
+                <p>JobMatrix does the <strong>first pass</strong>. It reads every resume, compares each one to the job description with <strong>the same rules every time</strong>, and puts the closest matches on top. People still make the decision; they just start from a shorter list.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="sec-head reveal">
+            <span class="mono label muted">02 — Pipeline</span>
+            <h2 class="h2">File in,<br>score out.</h2>
+            <p>Everything happens in memory. Files are deleted as soon as their text is extracted.</p>
+        </div>
+        <div class="reveal">
+            <div class="row"><span class="idx mono muted">Extract</span><h3 class="ttl h3">Read the text</h3><p class="txt">PyPDF2 for PDFs, docx2txt for Word documents, plain read for TXT.</p></div>
+            <div class="row"><span class="idx mono muted">Clean</span><h3 class="ttl h3">Strip the noise</h3><p class="txt">Lowercase, split into words, drop common English stop words such as "the" and "and".</p></div>
+            <div class="row"><span class="idx mono muted">Vectorize</span><h3 class="ttl h3">Weigh each word</h3><p class="txt">The job and every resume become TF-IDF vectors, one weight per word.</p></div>
+            <div class="row"><span class="idx mono muted">Compare</span><h3 class="ttl h3">Measure the angle</h3><p class="txt">Cosine similarity between the job vector and each resume vector gives the score.</p></div>
+            <div class="row"><span class="idx mono muted">Rank</span><h3 class="ttl h3">Keep the top five</h3><p class="txt">Sorted by score, with the job's key terms each resume matches and misses.</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="article rule" style="padding-top:28px">
+            <span class="side-label mono muted">03 — TF-IDF</span>
+            <div class="body reveal">
+                <p>How much does a word matter? It scores high when it appears often in one document but rarely across the others. "Kubernetes" in a DevOps role carries far more weight than "team".</p>
+                <div class="formula">tf-idf(<i>t</i>, <i>d</i>) = tf(<i>t</i>, <i>d</i>) × log <span class="frac"><span>N</span><span>df(<i>t</i>)</span></span></div>
+                <dl class="defs">
+                    <dt>tf(t, d)</dt><dd>How often term t appears in document d</dd>
+                    <dt>N</dt><dd>Total documents: the job plus every resume</dd>
+                    <dt>df(t)</dt><dd>How many documents contain term t</dd>
+                </dl>
+            </div>
+        </div>
+
+        <div class="article rule" style="padding-top:28px;margin-top:clamp(80px,10vw,140px)">
+            <span class="side-label mono muted">04 — Cosine similarity</span>
+            <div class="body reveal">
+                <p>How close are two documents? Treat each as an arrow in word-space. The smaller the angle between the job and a resume, the better the fit.</p>
+                <div class="formula">cos θ = <span class="frac"><span>A · B</span><span>‖A‖ ‖B‖</span></span></div>
+                <dl class="defs">
+                    <dt>A · B</dt><dd>Dot product of the job and resume vectors</dd>
+                    <dt>‖A‖ ‖B‖</dt><dd>The length of each vector</dd>
+                    <dt>0 to 1</dt><dd>Nothing in common, to identical wording</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="sec-head reveal">
+            <span class="mono label muted">05 — Limits</span>
+            <h2 class="h2">What it does,<br>and what it doesn't.</h2>
+        </div>
+        <div class="two reveal">
+            <div>
+                <h3 class="h3">Good at</h3>
+                <ul>
+                    <li>Fast, consistent first-pass screening of large batches</li>
+                    <li>Finding resumes that cover the role's specific tools and skills</li>
+                    <li>Scores you can explain, keyword by keyword</li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="h3">Not yet</h3>
+                <ul>
+                    <li>Synonyms: "ML" and "machine learning" count as different words</li>
+                    <li>Scanned, image-only PDFs</li>
+                    <li>Judging seniority or quality, only word overlap</li>
+                    <li class="muted">Next: semantic matching with sentence embeddings</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="closing">
+    <div class="container reveal">
+        <h2 class="display">Try it.</h2>
+        <a href="{{ url_for('match_resumes') }}" class="btn">Rank resumes <span class="arrow">→</span></a>
+    </div>
+</section>
+{% endblock %}
