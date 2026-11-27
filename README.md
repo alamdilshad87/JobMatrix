@@ -2,11 +2,13 @@
 
 **Every resume, read. The best five, ranked.**
 
+**Live demo: [jobmatrix-fe1x.onrender.com](https://jobmatrix-fe1x.onrender.com)**
+
 JobMatrix compares a job description against any number of resumes and ranks them by how well they fit, using TF-IDF and cosine similarity. Each result shows the job's key terms the candidate matches and the ones they miss.
 
-![JobMatrix](static/icons/og-image.png)
+[![JobMatrix](static/icons/og-image.png)](https://jobmatrix-fe1x.onrender.com)
 
-Built with Flask and scikit-learn. Deployed on [Render](https://render.com).
+Built with Flask and scikit-learn. Deployed on [Render](https://render.com). The free plan sleeps when idle, so the first load can take up to a minute.
 
 ---
 
